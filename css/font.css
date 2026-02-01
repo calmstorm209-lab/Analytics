@@ -1,0 +1,28 @@
+@font-face {
+     font-family: "Zoho_Puvi";
+     src: url("../OpenType-TT/Zoho Puvi Regular.ttf") format("opentype");
+}
+
+@font-face {
+ font-family: "Zoho_Puvi_bold"; 
+src: url("../OpenType-TT/Zoho Puvi Extrabold.ttf") format("opentype");
+}
+
+@font-face {
+ font-family: "Zoho_Puvi_boldd"; 
+src: url("../OpenType-TT/Zoho Puvi Bold.ttf") format("opentype");
+}
+@font-face {
+ font-family: "Zoho_Puvi_medium"; 
+src: url("../OpenType-TT/Zoho Puvi Medium.ttf") format("opentype");
+}
+
+@font-face {
+ font-family: "Zoho_Puvi_semibold"; 
+src: url("../OpenType-TT/Zoho Puvi Semibold.ttf") format("opentype");
+}
+
+@font-face {
+ font-family: "Zoho_Puvi_light"; 
+src: url("../OpenType-TT/Zoho Puvi Light.ttf") format("opentype");
+}

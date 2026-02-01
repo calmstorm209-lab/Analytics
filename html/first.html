@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="https://kit.fontawesome.com/7060e725e2.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="../css/font.css">
+    <title>Project...</title>
+    <style>
+        body {
+            font-family: "Zoho_Puvi";
+            padding: 0;
+            margin: 0;
+            background: white;
+            position: relative;
+        }
+
+        #table {
+            margin: -120px auto;
+            z-index: 1;
+            height: auto;
+            width: auto;
+            justify-content: flex-start;
+        }
+
+        th,
+        td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+            width: 250px;
+        }
+
+        th {
+            background-color: #f0f0f0;
+            font-size: 14px;
+        }
+
+        #th-1,
+        td:first-child {
+            width: 75px;
+        }
+
+        .head {
+            height: 60px;
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .icons {
+            margin-right: 5%;
+            width: 24%;
+            display: flex;
+            gap: 22px;
+            align-items: center;
+            padding-top: 10px;
+            color: white;
+        }
+
+
+        header h1 {
+            font-size: 28px;
+            margin-left: 1%;
+            opacity: 0.7;
+        }
+
+        .page {
+            padding-left: 20px;
+            height: auto;
+        }
+
+        .heading h1 {
+            font-size: 21px;
+            color: black;
+        }
+
+        .icons button {
+            position: relative;
+            border: none;
+            background: rgb(109, 109, 109);
+            color: white;
+            padding: 7px 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            top: 34px;
+        }
+
+        #icon1,
+        #icon2,
+        #icon3,
+        #icon4 {
+            position: relative;
+            border-radius: 5px;
+            font-size: 19px;
+            z-index: 1000;
+            color: white;
+            height: 30px;
+            width: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        #icon1:hover,
+        #icon2:hover,
+        #icon3:hover,
+        #icon4:hover {
+            background-color: #2563EB;
+            cursor: pointer;
+        }
+
+        #icon1:active,
+        #icon2:active,
+        #icon3:active,
+        #icon4:active {
+            transform: translateY(1px);
+        }
+
+        #angle-1,
+        #angle-2,
+        #angle-3 {
+            transform: rotate(151deg);
+            position: absolute;
+            top: 40px;
+            font-size: 11px;
+            color: #6D6D6D;
+            left: 20px;
+        }
+
+        #angle-1 {
+            left: 30px;
+        }
+
+        .refresh,
+        .sort,
+        .filter,
+        .down {
+            position: absolute;
+            opacity: 0;
+            transition: all 0.5s ease;
+            transform: translateY(10px);
+        }
+
+        #icon1:hover .refresh,
+        #icon2:hover .sort,
+        #icon3:hover .filter,
+        #icon4:hover .down {
+            transform: translateY(0px);
+            opacity: 1;
+        }
+
+        header {
+            height: 80px;
+            width: 97.5vw;
+            background: #1F2937;
+            color: white;
+            padding-left: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            left: 0;
+            z-index: 10;
+            color: White;
+        }
+
+        .container-1 {
+            display: flex;
+            height: auto;
+            width: 90vw;
+        }
+
+        .search-bar {
+            height: 40px;
+            width: 190px;
+            border: 1px solid gray;
+            border-radius: 27px;
+            display: flex;
+            align-items: center;
+            padding: 0px 5px;
+            justify-content: space-evenly;
+            margin-top: -1px;
+
+            background: white;
+            color: grey;
+        }
+
+        .search-bar:hover {
+            border: 2px solid red;
+        }
+
+        .search-bar input {
+            border: none;
+            height: 90%;
+            width: 70%;
+            border-bottom-left-radius: 100px;
+            border-top-left-radius: 100px;
+            outline: none;
+            font-size: 14px;
+            letter-spacing: 1.1px;
+            background: white;
+        }
+
+        header #logo {
+            font-size: 26px;
+            opacity: 0.8;
+        }
+
+        .heading h1 {
+            font-size: 24px;
+        }
+
+        .logo {
+            display: flex;
+            width: 190px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .add-table {
+            height: 30px;
+            width: 30px;
+            border-radius: 5px;
+            color: rgb(112, 112, 112);
+            font-size: 24px;
+            position: relative;
+        }
+
+        .button {
+            height: 27px;
+            width: 27px;
+            border-radius: 100%;
+            background: black;
+            position: absolute;
+            bottom: -1px;
+        }
+
+        .sort-by {
+            height: 100px;
+            width: 90px;
+            background: transparent;
+            backdrop-filter:blur(7px);
+            border-radius: 10px;
+            color: black;
+            font-size: 14px;
+            font-weight: bolder;
+            margin: 0;
+            padding: 20px;
+            right: -20px;
+            z-index: 1000;
+            display:none;
+            position: absolute;
+            top: 10px;
+        }
+
+        .sort-by ul {
+            list-style: none;
+            margin-left: -30px;
+        }
+
+        #input {
+            outline: none;
+            font-size: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* text-align: center; */
+            height: 90%;
+            width: 95%;
+            background: white;
+            border-radius: 5px;
+            border: 0.5px solid #2C66DD;
+            margin-left: -14px;
+            padding-left: 10px;
+        }
+
+        #table .row div,
+        #table .row-1 .head {
+            border: 0.3px solid rgba(196, 196, 196, 0.4);
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            font-size: 14px;
+            box-sizing: border-box;
+            overflow-x: auto;
+            white-space: nowrap;
+            flex: 1;
+            min-width: 308px;
+            padding-left: 25px;
+        }
+
+        #table .row-1 .head {
+            background: #E2E2E2;
+            border: 1px solid gray;
+        }
+
+        #table .row div::-webkit-scrollbar {
+            display: none;
+        }
+
+        #table .row div {
+            scrollbar-width: none;
+        }
+
+
+
+        .row,
+        .row-1 {
+            display: flex;
+            justify-content: flex-start;
+
+        }
+
+        #headd {
+            font-size: 12px;
+            color: #0c0b0b;
+            margin: -20px 0px 10px 0px;
+            background: none;
+            border: none;
+        }
+
+        .sort-by ul li {
+            height: 30px;
+            width: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .sort-by ul li:hover {
+            background: rgb(224, 224, 224);
+            color: White;
+        }
+
+        .row-1 {
+            background: rgb(226, 226, 226);
+            font-weight: bold;
+            position: fixed;
+            top: 0;
+        }
+
+        .no {
+            height: 30px;
+            width: 60px;
+            background: #E2E2E2;
+            position: sticky;
+            left: 0;
+            z-index: 10;
+            flex: none !important;
+            min-width: 20px !important;
+            z-index: -1;
+        }
+
+        .table div input {
+            background: #E2E2E2;
+        }
+
+        #input-1 {
+            outline: none;
+            border: none;
+            font-size: 17px;
+            height: 80%;
+            width: 80%;
+            background: #E2E2E2;
+        }
+
+        .container {
+            height: 200px;
+            width: 100vw;
+            z-index: 10;
+            overflow-x: hidden;
+        }
+
+        .sort-by {
+            margin-right: -50px;
+            margin-top: 30px;
+        }
+
+        .row-1 .no {
+            background: rgb(226, 226, 226);
+            font-weight: bold;
+        }
+
+
+        .filter-row,
+        .head-row {
+            margin-bottom: 10px;
+
+            display: none;
+        }
+
+        .head-row {
+            background: black;
+        }
+
+        .filter-row div,
+        .head-row div {
+            border: 1px solid grey;
+        }
+
+        .row-1 #heading {
+            font-size: 14px;
+            font-weight: bold;
+            position: sticky;
+            left: 0;
+            color: rgb(96, 96, 96);
+            width: 45px;
+            padding-left: 15px;
+            display: flex;
+            align-items: Center;
+            padding-right: 15px;
+            font-size: 12px;
+            color: black;
+            border-top: 0.5px solid gray;
+            border-bottom: 0.5px solid gray;
+        }
+
+        .row-1 {
+            position: sticky;
+            top: 80px;
+            z-index: 9;
+            background: #fff;
+
+
+        }
+
+        .container-1 {
+            height: 85vh;
+            width: 80vw;
+            overflow: hidden;
+            display: flex;
+            align-items: Center;
+            justify-content: center;
+        }
+
+        #button1 {
+            height: 50px;
+            width: 130px;
+            border: 1.5px solid rgb(255, 71, 71);
+            border-radius: 10px;
+            color: white;
+            background: rgb(255, 71, 71);
+            gap: 10px;
+            font-weight: 900;
+            font-size: 13px;
+            letter-spacing: 1.4;
+            cursor: pointer;
+            margin: 590px 0px 0px -720px;
+            font-size: 19px;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        #button1:hover {
+            transform: translateY(10px);
+            transform: scale(0.97);
+
+        }
+
+        .container-1 img {
+            height: 400px;
+            width: 700px;
+            margin-right: 300px;
+            margin-bottom: 100px;
+        }
+
+        .no-1,
+        .no-2 {
+            background: transparent;
+        }
+
+        .headd {
+            margin-top: 20px;
+            margin-left: 58px;
+            /* padding-top:10px; */
+        }
+
+
+
+        #input1 {
+            outline: none;
+            border: 0.25px solid gray;
+            font-size: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            height: 80%;
+            width: 80%;
+            background: whitesmoke;
+            /* padding: 10px; */
+            padding-left: -10px;
+            height: 90%;
+            width: 240px;
+            border-radius: 10px;
+
+
+        }
+
+        #table .filter-row div {
+            border: none;
+        }
+
+
+        #table .headd div {
+            height: 40px;
+            padding-left: 0px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .d-button button {
+            height: 40px;
+            width: 180px;
+            border: none;
+            background: none;
+            color: black;
+            cursor: pointer;
+            align-items: Center;
+            justify-content: center;
+            display: flex;
+            gap: 10px;
+            font-size: 14px;
+            position: none;
+            padding: 0;
+            margin: 0;
+            top: 0;
+            background: rgb(198, 198, 198);
+            background: rgb(198, 198, 198);
+            font-weight: bold;
+
+
+        }
+
+        .d-button {
+            height: 100vh;
+            width: 100vw;
+            color: black;
+            position: absolute;
+            top: 60px;
+            left: 40px;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            justify-content: space-around;
+            backdrop-filter: blur(1px);
+            display: none;
+            z-index: 1000;
+            margin-left: -35px;
+            margin-top: -50px;
+            padding-left: 1400px;
+            padding-top: 70px;
+        }
+
+        #download1 {
+            font-size: 17px;
+            color: green;
+            margin-bottom: 2px;
+        }
+
+        #download2 {
+            font-size: 16px;
+            color: red;
+            margin-bottom: 2px;
+        }
+
+        .sort-by ul li {
+            font-weight: bolder;
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .sort-by ul li:hover {
+            background: white;
+            color: black;
+        }
+
+        option {
+            text-align: start;
+        }
+
+        .d-button button {
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="d-button" onclick="hidee()">
+        <button onclick="hidee(); downloadText('json.length'); "><i class="fa-solid fa-file-lines" id="download1"></i>Download as Text</button>
+        <button onclick="downloadPDF('json.length'); hidee();" ><i class="fa-solid fa-file-pdf" id="download2"></i>Download as PDF</button>
+    </div>
+    <div class="container">
+        <div class="fixed">
+            <header>
+                <div class="logo">
+                    <i class="fa-solid fa-chart-simple" id="logo"></i>
+
+                </div>
+                <div class="icons">
+                    <div id="icon1" onclick="refresh()">
+                        <i class="fa-solid fa-arrow-rotate-right" id="icon-1"></i>
+                        <div class="refresh">
+                            <i class="fa-solid fa-play" id="angle-1"></i>
+                            <button>Refresh</button>
+                        </div>
+                    </div>
+                    <div id="icon2" onclick="sort()">
+                        <i class="fa-solid fa-arrow-up-wide-short" id="icon-2"></i>
+                        <div class="sort-by" onclick="sort()">
+                            <ul>
+                                <li id="headd">Sort by</li>
+                                <li onclick="sortBy('A-Z'); sort();"> A-Z</li>
+                                <li onclick="sortBy('Z-A');sort()">Z-A</li>
+                            </ul>
+                        </div>
+                        <div class="sort">
+                            <i class="fa-solid fa-play" id="angle-1"></i>
+                            <button>sort</button>
+
+                        </div>
+                    </div>
+                    <div id="icon3" onclick="toggleFilter()">
+                        <i class=" fa-solid fa-filter" id="icon-3"></i>
+                        <div class="filter">
+                            <i class="fa-solid fa-play" id="angle-1"></i>
+                            <button>Filter</button>
+
+                        </div>
+                    </div>
+                    <div id="icon4" onclick="download()">
+                        <i class="fa-solid fa-download" id="icon-4"></i>
+                        <div class="down">
+                            <i class="fa-solid fa-play" id="angle-1"></i>
+                            <button>Download</button>
+                        </div>
+
+
+
+                    </div>
+
+
+
+
+                    <div class="search-bar">
+                        <input type="text" onkeydown="if(event.key==='Enter'){search()}"/>
+                        <div class="search-icon">
+                            <i class="fa-solid fa-magnifying-glass" onclick="search()"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </header>
+            <div class="page">
+                <div class="head"></div>
+            </div>
+        </div>
+    </div>
+
+    <section id="table">
+        <div class="container-1">
+            <img src="../images/0.jpg">
+            <button id="button1" onclick="mainpage()"><i class="fa-solid fa-arrow-up-from-bracket"></i>Reupload</button>
+
+        </div>
+    </section>
+    <script src="../js/project.Analytics.js"></script>
+</body>
+
+</html>
